@@ -1,4 +1,4 @@
-# Install from Source on Linux
+# Linux
 ### 1. Install latest version of Go
 Follow [this](https://go.dev/doc/install) installation from Go.
 
