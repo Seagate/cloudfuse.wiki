@@ -1,7 +1,7 @@
 # Overview
 [Here](https://github.com/Seagate/cloudfuse/blob/main/setup/baseConfig.yaml#L44) are the configuration options applicable to logging.
 
-## Type: Output Locations
+## Output Locations
 Cloudfuse supports 2 different types of log outputs, **syslog** which writes data to syslog on Linux and the Event Viewer on Windows and **base** which writes data to the output location of your choosing. 
 
 If using syslog on Linux, simply grep for cloudfuse: 
