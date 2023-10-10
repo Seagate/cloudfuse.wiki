@@ -26,3 +26,5 @@ If you would also like to build the health monitor binary, run the following com
 ```
 ./build.sh
 ```
+
+# Windows
