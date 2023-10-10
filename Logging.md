@@ -48,9 +48,9 @@ libfuse library provides a '-d' option in mount command to enable its verbose lo
 Alternatively, enable libfuse logging by specifying the config file parameter 
 libfuse.fuse-trace: true
 
-## SDK Logging
-If the logs indicate that the issue is coming from the storage SDK, enable SDK logging to get detailed logs of the REST calls to be able to diagnose whether an issue is in cloudfuse, SDK or service side. 
-SDK logging can be enabled by specifying the config file parameter
+## Azure SDK Logging
+If the logs indicate that the issue is coming from the Azure storage SDK, enable SDK logging to get detailed logs of the REST calls to be able to diagnose whether an issue is in cloudfuse, SDK or service side. 
+Azure SDK logging can be enabled by specifying the config file parameter
 azstorage.sdk-trace: true
 
 ## Syslog Redirection
