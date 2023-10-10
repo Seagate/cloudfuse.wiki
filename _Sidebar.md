@@ -1,7 +1,7 @@
   * [Cloudfuse](./Home)
     * [Supported Platforms](./Supported-Platforms)
     * [Installation From Source](./Installation-From-Source)
-    * [Command Line Options](./Command-Line-Parameters)
+    * [Command Line Parameters](./Command-Line-Parameters)
     * [Logging](./Logging)
     * [Streaming](./Streaming)
     * [Limitations](./Limitations)
