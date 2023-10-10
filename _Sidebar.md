@@ -5,5 +5,6 @@
     * [Logging](./Logging)
     * [Streaming](./Streaming)
     * [Limitations](./Limitations)
+    * [Frequently Asked Questions](./Frequently-Asked-Questions)
     * [Troubleshoot](./Troubleshoot)
     * [Acknowledgement](./Acknowledgement)
