@@ -1,6 +1,7 @@
   * [Cloudfuse](./Home)
     * [Supported Platforms](./Supported-Platforms)
     * [Installation From Source](./Installation-From-Source)
+    * [Azure Storage Configuration](./Azure-Storage-Configuration)
     * [Command Line Parameters](./Command-Line-Parameters)
     * [Logging](./Logging)
     * [Streaming](./Streaming)
