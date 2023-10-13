@@ -10,3 +10,5 @@
     * [Frequently Asked Questions](./Frequently-Asked-Questions)
     * [Troubleshoot](./Troubleshoot)
     * [Acknowledgement](./Acknowledgement)
+  * Developers
+    * [Code Organization](./Code-Organization)
