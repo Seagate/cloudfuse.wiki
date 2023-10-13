@@ -26,7 +26,7 @@ Cloudfuse supports some command line parameters for specific components. All of 
     * `--attr-cache-timeout=<TIMEOUT IN SECONDS>`: The timeout for the attribute
       cache entries.
     * `--no-symlinks=true`: To improve performance disable symlink support.
-- Storage options
+- Azure Storage options
     * `--container-name=<CONTAINER NAME>`: The container to mount.
     * `--cancel-list-on-mount-seconds=<TIMEOUT IN SECONDS>`: Time for which list
       calls will be blocked after mount. (prevent billing charges on mounting)
@@ -55,7 +55,7 @@ Cloudfuse supports some command line parameters for specific components. All of 
 - Stream options
     * `--block-size-mb=<SIZE IN MB>`: Size of a block to be downloaded during
       streaming.
-- Azure Block-Cache options
+- Block-Cache options
     * `--block-cache-block-size=<SIZE IN MB>`: Size of a block to be downloaded
       as a unit.
     * `--block-cache-pool-size=<SIZE IN MB>`: Size of pool to be used for
