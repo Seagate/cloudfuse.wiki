@@ -17,14 +17,15 @@ sudo apt-get install libfuse-dev
 ```
 
 ### 4. Build
-Run the build script located in the root folder of the repository. 
-If you would also like to build the health monitor binary, run the following command
-```
-./build.sh health
-```
+Run the build script located in the root folder of the repository.
 #### Ubuntu 18.04 / Ubuntu 20.04 / Ubuntu 22.04
 ```
 ./build.sh
+```
+If you would also like to build the health monitor binary, run the following command
+#### Ubuntu 18.04 / Ubuntu 20.04 / Ubuntu 22.04
+```
+./build.sh health
 ```
 
 This should produce a binary called "cloudfuse" which you can run on the terminal.
