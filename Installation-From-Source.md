@@ -17,7 +17,7 @@ sudo apt-get install libfuse-dev
 ```
 
 ### 4. Build
-Run the build script located in the root folder of the repository.
+Run the build script located in the root folder of the repository. This should produce a binary called "cloudfuse" which you can run on the terminal.
 #### Ubuntu 18.04 / Ubuntu 20.04 / Ubuntu 22.04
 ```
 ./build.sh
@@ -27,8 +27,6 @@ If you would also like to build the health monitor binary, run the following com
 ```
 ./build.sh health
 ```
-
-This should produce a binary called "cloudfuse" which you can run on the terminal.
 
 # Windows
 ### 1. Install latest version of Go
@@ -47,7 +45,7 @@ If you do not have git, install git from [here](https://gitforwindows.org/).
 Follow [this](https://winfsp.dev/rel/) to install WinFSP.
 
 ### 4. Build
-Run the build script located in the root folder of the repository using git bash.
+Run the build script located in the root folder of the repository using git bash. This should produce an executable called "cloudfuse.exe" which you can run on the terminal.
 ```
 ./build.sh
 ```
@@ -55,5 +53,3 @@ If you would also like to build the health monitor binary, run the following com
 ```
 ./build.sh health
 ```
-
-This should produce an executable called "cloudfuse.exe" which you can run on the terminal.
