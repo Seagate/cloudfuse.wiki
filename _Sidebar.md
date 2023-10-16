@@ -1,6 +1,7 @@
   * [Cloudfuse](./Home)
     * [Supported Platforms](./Supported-Platforms)
     * [Installation From Source](./Installation-From-Source)
+    * [Configuration File](./Config-File)
     * [Azure Storage Configuration](./Azure-Storage-Configuration)
     * [S3 Storage Configuration](./S3-Storage-Configuration)
     * [Command Line Parameters](./Command-Line-Parameters)
