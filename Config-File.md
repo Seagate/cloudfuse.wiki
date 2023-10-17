@@ -22,6 +22,6 @@ Each pipeline should contain either `azstorage` for Azure storage or `s3storage`
 
 Read the [logging documentation](https://github.com/Seagate/cloudfuse/wiki/Logging) for information about setting up logging in the configuration file.
 
-Read the [logging documentation](https://github.com/Seagate/cloudfuse/wiki/Logging) for information about setting up logging in the configuration file.
+Read the [health monitor documentation](https://github.com/Seagate/cloudfuse/wiki/Health-Monitor) for information about setting up the health monitor in the configuration file.
 
 Please see the [base configuration file](https://github.com/Seagate/cloudfuse/blob/main/setup/baseConfig.yaml) for a list of all settings and a brief explanation of each setting.
