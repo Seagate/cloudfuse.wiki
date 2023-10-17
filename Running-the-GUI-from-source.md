@@ -18,7 +18,7 @@ The GUI is the easiest way to write the configuration options file for Cloudfuse
 
 ## Run the GUI
 - cd [path to top of repo]
-- python gui/FuseGUI.py  (make sure python is an alias for python version 3, or type python3 isntead)
+- python gui/FuseGUI.py  (make sure python is an alias for python version 3, or type python3 instead)
 
 
 
