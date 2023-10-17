@@ -1,1 +1,1 @@
-Welcome to the cloudfuse wiki!
+Welcome to the Cloudfuse wiki!
