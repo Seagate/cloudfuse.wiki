@@ -7,6 +7,7 @@
     * [Command Line Parameters](./Command-Line-Parameters)
     * [Logging](./Logging)
     * [Streaming](./Streaming)
+    * [Health Monitor](./Health-Monitor)
     * [Limitations](./Limitations)
     * [Frequently Asked Questions](./Frequently-Asked-Questions)
     * [Troubleshoot](./Troubleshoot)
