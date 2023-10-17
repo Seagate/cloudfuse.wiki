@@ -8,7 +8,7 @@ The GUI is the easiest way to write the configuration options file for Cloudfuse
 2. Git Bash for windows
 3. using pip3, install pyside6 and pyyaml
 
-*'Linux'
+* 'Linux'
 1. python3 
 2. pip3 install pyside6 and pyyaml 
 
