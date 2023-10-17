@@ -57,6 +57,8 @@ Please see the [base configuration file](https://github.com/Seagate/cloudfuse/bl
 
 ## Sample Configuration Files
 The following are some sample configuration files to help get you started.
-* [Sample file cache config with Azure storage using keys](https://github.com/Seagate/cloudfuse/blob/main/sampleFileCacheConfig.yaml)
-* [Sample file cache config with Azure storage using SAS](https://github.com/Seagate/cloudfuse/blob/main/sampleFileCacheWithSASConfig.yaml)
-* [Sample streaming config with Azure storage](https://github.com/Seagate/cloudfuse/blob/main/sampleStreamingConfig.yaml)
+* [Sample file cache config with S3 storage(https://github.com/Seagate/cloudfuse/blob/main/sampleFileCacheConfigS3.yaml)
+* [Sample streaming config with S3 storage](https://github.com/Seagate/cloudfuse/blob/main/sampleStreamingConfigS3.yaml)
+* [Sample file cache config with Azure storage using keys](https://github.com/Seagate/cloudfuse/blob/main/sampleFileCacheConfigAzure.yaml)
+* [Sample file cache config with Azure storage using SAS](https://github.com/Seagate/cloudfuse/blob/main/sampleFileCacheWithSASConfigAzure.yaml)
+* [Sample streaming config with Azure storage](https://github.com/Seagate/cloudfuse/blob/main/sampleStreamingConfigAzure.yaml)
