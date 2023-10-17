@@ -1,4 +1,4 @@
-Coming Soon!
+!!!DRAFT!!!
 
 The GUI is the easiest way to write the configuration options file for Cloudfuse.
 
