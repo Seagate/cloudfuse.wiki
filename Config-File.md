@@ -1,6 +1,6 @@
 The Cloudfuse configuration file is the main way to configure options for Cloudfuse. 
 
-## The Pipeline
+## The Pipeline and Components
 Each configuration file must contain a pipeline section that defines the components that will be used in the pipelines.
 
 The available components are as follows in the following order of priority:
@@ -12,20 +12,43 @@ The available components are as follows in the following order of priority:
   - `azstorage`
   - `s3storage`
 
-Every pipeline will contain `libfuse`, which is interfaces with the FUSE filesystem.
+You should following the following guide for the component section.
 
-Each pipeline should also have either `stream`, `block_cache`, or `file_cache`. Each of these components cannot coexist with the others so only one can be used. `file_cache` should be used when you are doing write heavy workloads, or if you are reading many small files that can be stored on your local disk. 
+* Every pipeline should contain `libfuse`, which is interfaces with the FUSE filesystem.
 
-The `file_cache` component will cache reads and writes to improve future access times on the same files. See [here](https://github.com/Seagate/cloudfuse/wiki/File-Cache) to see how to configure the `file_cache` component.
+* Each pipeline should also have either `stream`, `block_cache`, or `file_cache`. Each of these components cannot coexist with the others so only one can be used. 
 
-The `stream` component should be used when you are doing read heavy workloads that involve large files. Stream will only read part of the file requested so it improves read performance, especially on large files. See [here](https://github.com/Seagate/cloudfuse/wiki/Streaming) to see how to configure the `stream` component.
+  * The `file_cache` component  should be used when you are doing write heavy workloads, or if you are reading many small files that can be stored on your local disk. `file_cache` will cache reads and writes to improve future access times on the same files. See [here](https://github.com/Seagate/cloudfuse/wiki/File-Cache) to see how to configure the `file_cache` component.
 
-The `block_cache` component should be used when doing read-only workloads and is similar to `stream`, but caches its reads so future reads of the same part of a file are faster.
+  * The `stream` component should be used when you are doing read heavy workloads that involve large files. Stream will only read part of the file requested so it improves read performance, especially on large files. See [here](https://github.com/Seagate/cloudfuse/wiki/Streaming) to see how to configure the `stream` component.
 
-Each pipeline should contains 'attr_cache' which caches file and directory attributes to improve performance of the filesystem.
+  * The `block_cache` component should be used when doing read-only workloads and is similar to `stream`, but caches its reads so future reads of the same part of a file are faster.
 
-Each pipeline should contain either `azstorage` for Azure storage or `s3storage` for S3 storage. See [Azure storage configuration](https://github.com/Seagate/cloudfuse/wiki/Azure-Storage-Configuration) for information about configuring Azure storage or [S3 storage configuration]( See [Azure storage configuration](https://github.com/Seagate/cloudfuse/wiki/S3-Storage-Configuration) for information about configuring S3 storage.
+* Each pipeline should contains `attr_cache` which caches file and directory attributes to improve performance of the filesystem.
 
+* Each pipeline should contain either `azstorage` for Azure storage or `s3storage` for S3 storage. 
+
+  * See [Azure storage configuration](https://github.com/Seagate/cloudfuse/wiki/Azure-Storage-Configuration) for information about configuring Azure storage.
+  * See [S3 storage configuration](https://github.com/Seagate/cloudfuse/wiki/S3-Storage-Configuration) for information about configuring S3 storage.
+
+For example, use file caching with S3 storage you would have the following in your configuration file.
+```yaml
+components:
+  - libfuse
+  - file_cache
+  - attr_cache
+  - s3storage
+```
+Or to use streaming with Azure storage you would have the following in your configuration file.
+```yaml
+components:
+  - libfuse
+  - stream
+  - attr_cache
+  - azstorage
+```
+
+## Other Options
 Read the [logging documentation](https://github.com/Seagate/cloudfuse/wiki/Logging) for information about setting up logging in the configuration file.
 
 Read the [health monitor documentation](https://github.com/Seagate/cloudfuse/wiki/Health-Monitor) for information about setting up the health monitor in the configuration file.
