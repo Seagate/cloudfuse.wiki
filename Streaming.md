@@ -29,18 +29,18 @@ To enable stream, first specify stream under the components sequence between lib
 
 ```yaml
 components:
-    - libfuse
-    - stream
-    - attr_cache
-    - azstorage
+  - libfuse
+  - stream
+  - attr_cache
+  - azstorage
 ```
 or
 ```yaml
 components:
-    - libfuse
-    - stream
-    - attr_cache
-    - s3storage
+  - libfuse
+  - stream
+  - attr_cache
+  - s3storage
 ```
 
 The different configuration options for stream are,
