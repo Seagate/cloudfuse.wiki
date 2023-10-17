@@ -1,6 +1,6 @@
 The Cloudfuse configuration file is the main way to configure options for Cloudfuse. 
 
- ### The Pipeline
+## The Pipeline
 Each configuration file must contain a pipeline section that defines the components that will be used in the pipelines.
 
 The available components are as follows in the following order of priority:
@@ -14,7 +14,13 @@ The available components are as follows in the following order of priority:
 
 Every pipeline will contain `libfuse`, which is interfaces with the FUSE filesystem.
 
-Each pipeline should also have either `stream`, `block_cache`, or `file_cache`. Each of these components cannot coexist with the others so only one can be used. `file_cache` should be used when you are doing write heavy workloads, or if you are reading many small files that can be stored on your local disk. The `file_cache` component will cache reads and writes to improve future access times on the same files. The `stream` component should be used when you are doing read heavy workloads that involve large files. Stream will only read part of the file requested so it improves read performance, especially on large files. See the [streaming section](https://github.com/Seagate/cloudfuse/wiki/Streaming) to see how to configure the `stream` component. `block_cache` should be used when doing read-only workloads and is similar to `stream`, but caches its reads so future reads of the same part of a file are faster.
+Each pipeline should also have either `stream`, `block_cache`, or `file_cache`. Each of these components cannot coexist with the others so only one can be used. `file_cache` should be used when you are doing write heavy workloads, or if you are reading many small files that can be stored on your local disk. 
+
+The `file_cache` component will cache reads and writes to improve future access times on the same files. See [here](https://github.com/Seagate/cloudfuse/wiki/File-Cache) to see how to configure the `file_cache` component.
+
+The `stream` component should be used when you are doing read heavy workloads that involve large files. Stream will only read part of the file requested so it improves read performance, especially on large files. See [here](https://github.com/Seagate/cloudfuse/wiki/Streaming) to see how to configure the `stream` component.
+
+The `block_cache` component should be used when doing read-only workloads and is similar to `stream`, but caches its reads so future reads of the same part of a file are faster.
 
 Each pipeline should contains 'attr_cache' which caches file and directory attributes to improve performance of the filesystem.
 
