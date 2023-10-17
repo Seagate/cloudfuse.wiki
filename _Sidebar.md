@@ -6,6 +6,7 @@
     * [Frequently Asked Questions](./Frequently-Asked-Questions)
     * [Troubleshoot](./Troubleshoot)
     * [Acknowledgement](./Acknowledgement)
+
   * [Configuration File](./Config-File)
     * [Azure Storage Configuration](./Azure-Storage-Configuration)
     * [S3 Storage Configuration](./S3-Storage-Configuration)
