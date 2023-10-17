@@ -7,7 +7,7 @@ cache. It is useful in write heavy scenarios and when reading files that are sma
 
 ## Enable File Cache
 
-To enable `file_cache`, first specify `file_cache` under the components sequence between `libfuse` and `attr_cache`. Note 'stream' and
+To enable `file_cache`, first specify `file_cache` under the components sequence between `libfuse` and `attr_cache`. Note 'stream', `block_cache`, and
 'file_cache' currently can not co-exist.
 
 ```yaml
@@ -52,7 +52,3 @@ file_cache:
   timeout-sec: 120
   max-size-mb: 4096
 ```
-
-### Disable Caching
-
-To disable caching and stream straight from S3 or Azure Storage, set all stream buffer configuration options to 0. 
