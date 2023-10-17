@@ -24,7 +24,7 @@ since the file does not have to be downloaded in full before reading or writing 
 
 ## Enable Stream
 
-To enable stream, first specify stream under the components sequence between libfuse and attr_cache. Note 'stream' and
+To enable stream, first specify stream under the components sequence between libfuse and attr_cache. Note 'stream', `block_cache`, and
 'file_cache' currently can not co-exist.
 
 ```yaml
