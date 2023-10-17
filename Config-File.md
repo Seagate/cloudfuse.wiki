@@ -54,3 +54,8 @@ Read the [logging documentation](https://github.com/Seagate/cloudfuse/wiki/Loggi
 Read the [health monitor documentation](https://github.com/Seagate/cloudfuse/wiki/Health-Monitor) for information about setting up the health monitor in the configuration file.
 
 Please see the [base configuration file](https://github.com/Seagate/cloudfuse/blob/main/setup/baseConfig.yaml) for a list of all settings and a brief explanation of each setting.
+
+## Sample Configuration Files
+* [Sample file cache config with Azure storage using keys](https://github.com/Seagate/cloudfuse/blob/main/sampleFileCacheConfig.yaml)
+* [Sample file cache config with Azure storage using SAS](https://github.com/Seagate/cloudfuse/blob/main/sampleFileCacheWithSASConfig.yaml)
+* [Sample streaming config with Azure storage](https://github.com/Seagate/cloudfuse/blob/main/sampleStreamingConfig.yaml)
