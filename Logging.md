@@ -13,6 +13,11 @@ If using syslog on Windows, look for the 'Cloudfuse' application in the Windows 
 
 The default logging type is syslog.
 
+## Syslog security warning
+By default, Cloudfuse will log to syslog. The default settings will, in some
+cases, log relevant file paths to syslog. If this is sensitive information, turn
+off logging or set log-level to LOG_ERR.  
+
 ## Level
 Cloudfuse supports five levels of severity:
 
