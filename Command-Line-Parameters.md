@@ -1,4 +1,4 @@
-## General CLI Parameters
+## General Mount CLI Parameters
 Cloudfuse supports command line arguments. Most of these options can be enabled in the configuration file, with the exception of `config-file`, `secure-config`, and `passphrase`. All of the other options can be enabled in the configuration file, which is the preferred method to interact with these options.
 
 - General options
@@ -20,7 +20,7 @@ Cloudfuse supports command line arguments. Most of these options can be enabled 
 
 ## Component CLI parameters
 
-Cloudfuse supports some command line parameters for specific components. All of these options can be enabled in the configuration file, which is the preferred method to interact with these options.
+Cloudfuse supports some command line parameters for specific components during mount. All of these options can be enabled in the configuration file, which is the preferred method to interact with these options.
 
 - Attribute cache options
     * `--attr-cache-timeout=<TIMEOUT IN SECONDS>`: The timeout for the attribute
