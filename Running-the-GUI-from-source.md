@@ -13,8 +13,8 @@
 1. Open a command prompt
 2. Install python3:
 * `sudo apt install python3`
-3. pip3 install pyside6
-4. pip3 install pyyaml
+3. `pip3 install pyside6`
+4. `pip3 install pyyaml`
 
 # Running the GUI
 ## Windows
