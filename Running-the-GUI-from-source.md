@@ -1,24 +1,34 @@
 !!!DRAFT!!!
 
-The GUI is the easiest way to write the configuration options file for Cloudfuse.
+# Prerequisites
+## Windows
+1. Install Python3 by following these instructions: https://www.python.org/downloads/windows/
+2. Install Git-bash for Windows: https://git-scm.com/download/win
+3. Open a git-bash command prompt
+4. In the command line run the following commands:
+ - `pip3 install pyside6`
+ - `pip3 install pyyaml`
 
-## Prerequisites
-* 'Windows'
-1. python3 must be installed
-2. Git Bash for windows
-3. using pip3, install pyside6 and pyyaml
+## Linux
+1. Open a command prompt
+2. Install python3:
+* `sudo apt install python3`
+3. pip3 install pyside6
+4. pip3 install pyyaml
 
-* 'Linux'
-1. python3 
-2. pip3 install pyside6 and pyyaml 
+# Running the GUI
+## Windows
+* Open a gitbash command prompt as admin
+* $ cd [path/to/cloudfuse]/gui
+* compile GUI
+  - $ ./compile_ui.sh
+* $ cd ..
+* $ python gui/FuseGUI.py
 
-## Compile the GUI
-- cd [path to repo]/gui
-- ./compile_ui.sh 
-
-## Run the GUI
-- cd [path to top of repo]
-- python gui/FuseGUI.py  (make sure python is an alias for python version 3, or type python3 instead)
-
-
-
+## Linux
+* Open a command prompt
+* $ cd [path/to/cloudfuse]/gui
+* compile GUI
+  - $ ./compile_ui.sh
+* $ cd ..
+* $ python gui/FuseGUI.py
