@@ -1,5 +1,3 @@
-!!!DRAFT!!!
-
 # Prerequisites
 ## Windows
 1. Install Python3 by following these instructions: https://www.python.org/downloads/windows/
