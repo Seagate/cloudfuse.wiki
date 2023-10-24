@@ -15,4 +15,4 @@
   * [Health Monitor](./Health-Monitor)
 * Developers
   * [Code Organization](./Code-Organization)
-  * [Release](./Publish-Release)
+  * [Publish Release](./Publish-Release)
