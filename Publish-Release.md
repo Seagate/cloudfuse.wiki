@@ -22,6 +22,6 @@ goreleaser release --clean
 ```
 
 ## Windows Executable
-To build the Windows executable, you need to install Inno Setup. This is a free installer available for commercial use for Windows by Jordan Russell and Martijn Laan. It only runs on Windows and can be downloaded (here)[https://jrsoftware.org/isdl.php].
+To build the Windows executable, you need to install Inno Setup. This is a free installer available for commercial use for Windows by Jordan Russell and Martijn Laan. It only runs on Windows and can be downloaded [here](https://jrsoftware.org/isdl.php).
 
-Simply run the installer and open the './build/windows_installer_build.iss' file and then run the compiler. You will get the Windows installer as a .exe file in './build/Ouptut/cloudfuse.exe'. Then this file can be uploaded to the release alongside the sha256 checksum manually.
+Simply run the installer and open the `./build/windows_installer_build.iss` file and then run the compiler. You will get the Windows installer as a .exe file in `./build/Ouptut/cloudfuse.exe`. Then this file can be uploaded to the release alongside the sha256 checksum manually.
