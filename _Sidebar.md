@@ -15,5 +15,6 @@
   * [Logging](./Logging)
   * [Health Monitor](./Health-Monitor)
 * Developers
+  * [Contributing](./Contributing)
   * [Code Organization](./Code-Organization)
   * [Publish Release](./Publish-Release)
