@@ -10,7 +10,8 @@ go install github.com/goreleaser/goreleaser@latest
 2. Run the following steps on a Windows and Linux machine to generate the GUI.  
   a. In the "gui" directory run the following script. This will compile the GUI and generate a directory called "cloudfuseGUI" for the current operating system.  
   `./create_gui.sh`  
-  Note: besides pyside6 and pyyaml, this script requires pyinstaller, which can be installed using pip: `pip install pyinstaller`  
+  Note: besides pyside6 and pyyaml, this script requires pyinstaller, which can be installed using pip:  
+  `pip install pyinstaller`  
   b. Copy the directory to "./gui/dist/" on the machine you will publish from.  
   c. Rename the directory "cloudfuseGUI_{OS}" where {OS} should be either `Linux` or `Windows`.
 
