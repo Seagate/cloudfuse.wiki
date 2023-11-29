@@ -13,7 +13,7 @@ You can follow [the GitHub Action workflow](https://github.com/Seagate/cloudfuse
 Regardless of the target, the basic steps are:
 1. Build command-line program
 2. Build GUI stand-alone executable
-3. Bundle the two binaries into a package (along with other release files)
+3. Bundle the two binaries into a package along with other release files (e.g. LICENSE)
 
 ## Linux
 ### Build GUI Executable
