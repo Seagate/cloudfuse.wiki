@@ -19,8 +19,8 @@ Regardless of the target, the basic steps are:
 ### Build GUI Executable
 To build the GUI stand-alone executable:
 ```
-pip install pyinstaller pyyaml pyside6
 cd gui
+pip install -r requirements.txt
 ./create_gui.sh
 ```
 ### Build Command-line Program
