@@ -11,19 +11,21 @@ git checkout -b main origin/main
 If you do not have git, install git via `sudo apt-get install git`
 
 ### 3. Install Dependencies
-#### Ubuntu 18.04 / Ubuntu 20.04 / Ubuntu 22.04
+#### Debian / Ubuntu
 ```
 sudo apt-get install libfuse-dev
+```
+#### CentOS / RedHat
+```
+sudo yum install fuse fuse-libs 
 ```
 
 ### 4. Build
 Run the build script located in the root folder of the repository. This should produce a binary called "cloudfuse" which you can run on the terminal.
-#### Ubuntu 18.04 / Ubuntu 20.04 / Ubuntu 22.04
 ```
 ./build.sh
 ```
 If you would also like to build the health monitor binary, run the following command
-#### Ubuntu 18.04 / Ubuntu 20.04 / Ubuntu 22.04
 ```
 ./build.sh health
 ```
