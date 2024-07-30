@@ -12,6 +12,8 @@
 2. Install python3:
    - `sudo apt install python3`
 3. `pip3 install -r [path/to/cloudfuse]/gui/requirements.txt`
+4. Install a PySide6 dependancy:
+   - sudo apt-get install libxcb-cursor0 -y
 
 # Running the GUI
 ## Windows
