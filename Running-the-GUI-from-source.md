@@ -1,6 +1,6 @@
 # Prerequisites
 ## Windows
-1. Install Python3.11 from here : https://www.python.org/downloads/windows/
+1. Install Python3.12 from here : https://www.python.org/downloads/windows/
    - Make sure to add Python to your PATH
 2. Install Git-bash for Windows: https://git-scm.com/download/win
 3. Open a git-bash command prompt
