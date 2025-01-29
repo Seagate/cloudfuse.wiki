@@ -8,7 +8,6 @@ The available components are as follows in the following order of priority:
   - `stream`
   - `block_cache`
   - `file_cache`
-  - `size_tracker`
   - `attr_cache`
   - `azstorage`
   - `s3storage`
