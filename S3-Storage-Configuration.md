@@ -1,4 +1,4 @@
-To manage configuration settings for Cloudfuse for S3 storage you have four options (in order of precedence):
+To manage configuration settings for Cloudfuse for S3 storage you have three options (in order of precedence):
 
 1. Configuration file
 2. Environment variables
