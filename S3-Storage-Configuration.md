@@ -16,9 +16,9 @@ Here's an example:
 cloudfuse mount ./mount --config-file=./config.yaml
 ```
 
-The [Cloudfuse base configuration file](https://github.com/Seagate/cloudfuse/blob/main/setup/baseConfig.yaml) contains a list of all settings and a brief explanation of each setting.
+The [Cloudfuse base configuration file](https://github.com/Seagate/cloudfuse/blob/main/samplesetup/baseConfig.yaml) contains a list of all settings and a brief explanation of each setting.
 
-Use the [sample file cache configuration file](https://github.com/Seagate/cloudfuse/blob/main/sampleFileCacheConfig.yaml) or the [sample streaming configuration file](https://github.com/Seagate/cloudfuse/blob/main/sampleStreamingConfig.yaml) to get started quickly by using some basic settings for each of those scenarios.
+Use the [sample file cache configuration file](https://github.com/Seagate/cloudfuse/blob/main/sample_configs/sampleFileCacheConfigS3.yaml) or the [sample streaming configuration file](https://github.com/Seagate/cloudfuse/blob/main/sample_configs/sampleStreamingConfigS3.yaml) to get started quickly by using some basic settings for each of those scenarios.
 
 Here is the given s3storage section that you would need to fill in for your authentication method. If using keys, then you can add your access and secret keys. If using the AWS credential file, you can specify the profile in your configuration file to use.
 ```
