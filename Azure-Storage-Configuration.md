@@ -25,27 +25,23 @@ Example azstorage section (fill with your values):
 ```yaml
 azstorage:
   # Required
-  account-name: my-account
-  container: my-container
-  type: block            # block | adls (default: block)
-  endpoint: https://my-account.blob.core.windows.net
+  type: block|adls <type of storage account to be connected. Default - block>
+  account-name: <name of the storage account>
+  container: <name of the storage container to be mounted>
+  endpoint: <storage account endpoint (example - https://account-name.blob.core.windows.net)>
+  mode: key|sas|spn|msi <kind of authentication to be used>
 
-  # Optional (authentication; values here take precedence over env/CLI)
-  mode: key              # key | sas | spn | msi
-  account-key: <storage account key>     # for mode: key
-  sas: <storage account sas token>       # for mode: sas
-
-  # Service Principal (for mode: spn)
-  tenantid: <tenant id>
-  clientid: <client id>
-  clientsecret: <client secret>
-
-  # Managed Identity (for mode: msi) — provide one or more of:
-  appid: <client id for MSI>
+  account-key: <storage account key>
+  # OR
+  sas: <storage account sas>
+  # OR
+  appid: <storage account app id / client id for MSI>
+  resid: <storage account resource id for MSI>
   objid: <object id for MSI>
-  resid: <resource id for MSI>
-
-  # Optional
+  # OR
+  tenantid: <storage account tenant id for SPN>
+  clientid: <storage account client id for SPN>
+  clientsecret: <storage account client secret for SPN>
   oauth-token-path: <path to file containing the OAuth token>
 ```
 
