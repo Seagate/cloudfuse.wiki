@@ -1,53 +1,56 @@
-To manage configuration settings for Cloudfuse for S3 storage you have three options (in order of precedence):
+# S3 Storage Configuration
+
+You can provide S3-related settings to Cloudfuse in three ways (listed in order of precedence):
 
 1. Configuration file
 2. Environment variables
-3. AWS credential files (~./aws/credentials)
+3. AWS shared credential files (~/.aws/credentials and ~/.aws/config)
 
-Using a configuration file is the preferred method, but the other methods might be useful in some circumstances. Only authentication can be setup with configuration file, environment variables, or AWS credential files.
+Note: Environment variables and the AWS shared credential file are intended primarily for authentication. Use the YAML configuration file for persistent  settings.
 
-### Configuration file
-Creating a configuration file is the preferred method to establish settings for Cloudfuse. When you've specified the settings you want in the configuration file, reference the configuration file when you use blobfuse2 mount or other commands.
+## Using a configuration file
 
-Here's an example:
-
+Create a YAML config and pass it to the mount command:
 
 ```
 cloudfuse mount ./mount --config-file=./config.yaml
 ```
 
-The [Cloudfuse base configuration file](https://github.com/Seagate/cloudfuse/blob/main/samplesetup/baseConfig.yaml) contains a list of all settings and a brief explanation of each setting.
+Helpful references in this repository:
+- Base configuration with all options: https://github.com/Seagate/cloudfuse/blob/main/setup/baseConfig.yaml
+- Example file-cache config for S3: https://github.com/Seagate/cloudfuse/blob/main/sample_configs/sampleFileCacheConfigS3.yaml
+- Example streaming config for S3: https://github.com/Seagate/cloudfuse/blob/main/sample_configs/sampleStreamingConfigS3.yaml
 
-Use the [sample file cache configuration file](https://github.com/Seagate/cloudfuse/blob/main/sample_configs/sampleFileCacheConfigS3.yaml) or the [sample streaming configuration file](https://github.com/Seagate/cloudfuse/blob/main/sample_configs/sampleStreamingConfigS3.yaml) to get started quickly by using some basic settings for each of those scenarios.
+Example s3storage section (fill with your values):
 
-Here is the given s3storage section that you would need to fill in for your authentication method. If using keys, then you can add your access and secret keys. If using the AWS credential file, you can specify the profile in your configuration file to use.
-```
+```yaml
 s3storage:
   # Required
-  bucket-name: <name of the bucket to be mounted>
-  # Optional
-  key-id: <S3 access key ID. Default - use credentials from environment variables or shared profile>
-  secret-key: <S3 secret access key. Default - use credentials from environment variables or shared profile>
-  region: <S3 region. Default - us-east-1>
-  profile: <AWS shared configuration profile name. Credentials above take precedence over shared profile. Default - "default">
-  endpoint: <S3 endpoint URL. Default - https://s3.[region].lyvecloud.seagate.com>
+  bucket-name: my-bucket-name
+
+  # Optional (authentication; values here take precedence over env/shared profile)
+  key-id: <S3 access key ID>
+  secret-key: <S3 secret access key>
+  region: <S3 region, e.g. us-east-1>
+  profile: <AWS shared profile name (default: "default")>
+  endpoint: <S3 endpoint URL (default: https://s3.[region].lyvecloud.seagate.com)>
 ```
 
-### Environment variables
-Setting environment variables is another way to configure some Cloudfuse settings. The supported environment variables are useful for specifying the Azure Blob Storage container to access and the authorization method to use.
+## Environment variables
 
-The following environment variables for S3 are supported:
+Cloudfuse supports the usual AWS environment variables for authentication and region. These are useful when you prefer not to store keys in a config file:
 
-- General options
-    * `AWS_ACCESS_KEY_ID`: key ID, used as a pair with `AWS_SECRET_ACCESS_KEY`
-    * `AWS_SECRET_ACCESS_KEY`: secret key, used as a pair with `AWS_ACCESS_KEY_ID`
-    * `AWS_SESSION_TOKEN`: validates a temporary key pair (key ID & secret key)
-    * `AWS_WEB_IDENTITY_TOKEN_FILE`: temporary credential from an external identity provider
-    * `AWS_REGION`: the service region (e.g. us-east-1)
-    * `AWS_PROFILE`: the profile name to use from shared configuration
-      file(s)
+- AWS_ACCESS_KEY_ID
+- AWS_SECRET_ACCESS_KEY
+- AWS_REGION
+- AWS_PROFILE
 
-### AWS credential file
-You can also use an existing AWS credential file with Cloudfuse. See [guide from AWS](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html) for information for creating and setting up a credential file. Note that the credential and config files must be located at `~/.aws/credentials` and `~/.aws/config`.
+## AWS shared credential files
 
-If you a profile other than the `default` profile, you can specify the profile to use in the configuration file by setting `profile:` in the `s3storage` section or by setting the `AWS_PROFILE` environment variable.
+You may use your existing AWS credentials and config files located at:
+
+- ~/.aws/credentials
+- ~/.aws/config
+
+If you want to select a non-default profile, either set `profile:` in the `s3storage` section of the YAML config, or export AWS_PROFILE in the environment.
+
