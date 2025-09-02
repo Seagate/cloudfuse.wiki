@@ -1,39 +1,57 @@
 # Configuration File
 
-The Cloudfuse configuration file is the main way to configure options for Cloudfuse.
+Cloudfuse is configured with a YAML file. The file controls the components that run in the pipeline, component options (cache, streaming, storage backends, etc.), and global settings such as logging and health monitoring.
+
+- Start from the base configuration for all available options and defaults:
+  https://github.com/Seagate/cloudfuse/blob/main/setup/baseConfig.yaml
 
 ## The Pipeline and Components
 
-Each configuration file must contain a pipeline section that defines the components that will be used in the pipelines.
-
-The available components are as follows in the following order of priority:
+Each configuration file must contain a pipeline section that defines the components that will be used in the pipelines. A pipeline is an ordered set of components. Order matters and must follow priority from highest to lowest:
 
 - `libfuse`
 - `stream`
 - `block_cache`
 - `file_cache`
 - `attr_cache`
-- `azstorage`
 - `s3storage`
+- `azstorage`
 
 You should follow the guide below for the component section.
 
-- Every pipeline should contain `libfuse`, which interfaces with the FUSE filesystem.
+### Guidance:
 
-- Each pipeline should also have either `stream`, `block_cache`, or `file_cache`. Each of these components cannot coexist with the others so only one can be used.
+- `libfuse` is required in every pipeline. It connects Cloudfuse to the OS filesystem (FUSE).
+- Choose exactly one data access layer (these components are mutually exclusive):
+  - `file_cache`
+  - `block_cache`
+  - `stream`
+- `attr_cache` should be included to cache file and directory attributes and speed up metadata operations.
+- Choose exactly one storage backend:
+  - `s3storage` (for S3-compatible clouds)
+    - See [S3 storage configuration](https://github.com/Seagate/cloudfuse/wiki/S3-Storage-Configuration) for information about configuring S3 storage.
+  - `azstorage` (for Azure Blob Storage / Data Lake Storage Gen2)
+    - See [Azure storage configuration](https://github.com/Seagate/cloudfuse/wiki/Azure-Storage-Configuration) for information about configuring Azure storage.
 
-  - The `file_cache` component should be used when you are doing write heavy workloads, or if you are reading many small files that can be stored on your local disk. `file_cache` will cache reads and writes to improve future access times on the same files. See the [File Cache guide](https://github.com/Seagate/cloudfuse/wiki/File-Cache) to configure `file_cache`.
+### Which data layer should I pick?
+  - `file_cache`
+    - Best for write-heavy workloads and workloads with lots of small files.
+    - Caches reads and writes to local disk for faster repeated access.
+    - Use when you want a durable local cache and better write performance.
+    - See the [File Cache guide](https://github.com/Seagate/cloudfuse/wiki/File-Cache) to configure `file_cache`.
+  - `block_cache`
+    - Best for read-heavy workloads with small or large files.
+    - Fetches only the ranges you read, reducing I/O and latency for partial reads.
+    - Caches reads and writes in memory or local disk for faster repeated access.
+    - Use when you want high performance reads with quick access to repeated blocks.
+    - See the [Block cache guide](https://github.com/Seagate/cloudfuse/wiki/Block_Cache) to configure `block_cache`.
+  - `stream`
+    - Best for read-heavy access to large objects.
+    - Fetches only the ranges you read, reducing I/O and latency for partial reads.
+    - Not ideal for write-heavy workloads.
+    - See the [Streaming guide](https://github.com/Seagate/cloudfuse/wiki/Streaming) to configure `stream`.
 
-  - The `stream` component should be used when you are doing read heavy workloads that involve large files. Stream will only read part of the file requested so it improves read performance, especially on large files. See the [Streaming guide](https://github.com/Seagate/cloudfuse/wiki/Streaming) to configure `stream`.
-
-  - The `block_cache` component should be used when doing read-only workloads and is similar to `stream`, but caches its reads so future reads of the same part of a file are faster.
-
-- Each pipeline should contain `attr_cache` which caches file and directory attributes to improve performance of the filesystem.
-
-- Each pipeline should contain either `azstorage` for Azure storage or `s3storage` for S3 storage.
-
-  - See [Azure storage configuration](https://github.com/Seagate/cloudfuse/wiki/Azure-Storage-Configuration) for information about configuring Azure storage.
-  - See [S3 storage configuration](https://github.com/Seagate/cloudfuse/wiki/S3-Storage-Configuration) for information about configuring S3 storage.
+### Example:
 
 For example, to use file caching with S3 storage you would have the following in your configuration file.
 
