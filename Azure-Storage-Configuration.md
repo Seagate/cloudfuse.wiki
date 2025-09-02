@@ -1,3 +1,5 @@
+# Azure Storage Configuration
+
 To manage configuration settings for Cloudfuse for Azure storage, either blob or datalake, you have three options (in order of precedence):
 
 1. Configuration file
@@ -98,19 +100,3 @@ You also can set configuration settings when you pass them as parameters of the 
 ```
 cloudfuse mount ./mount_dir --config-file=./config.yaml --container-name=blobfuse2b 
 ```
-
-CLI parameters cannot be used for authentication with Azure storage. The following are the support parameters for Azure storage.
-
-- Storage options
-    * `--container-name=<CONTAINER NAME>`: The container to mount.
-    * `--cancel-list-on-mount-seconds=<TIMEOUT IN SECONDS>`: Time for which list
-      calls will be blocked after mount. (prevent billing charges on mounting)
-    * `--virtual-directory=true` : Support virtual directories without existence
-      of a special marker blob for block blob account (Azure only).
-    * `--subdirectory=<path>` : Subdirectory to mount instead of entire
-      container.
-    * `--disable-compression:false` : Disable content encoding negotiation with
-      server. If objects/blobs have 'content-encoding' set to 'gzip' then turn
-      on this flag.
-    * `--use-adls=false` : Specify configured storage account is HNS enabled or
-      not. This must be turned on when HNS enabled account is mounted.
