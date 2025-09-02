@@ -1,6 +1,6 @@
-The following platforms are supported for Cloudfuse.
+# Supported Platforms
 
-- Cloudfuse runs on both x86_64 and ARM64 architecture. 
+Cloudfuse supports both **x86_64** and **ARM64** architectures.
 
 ## Windows
 - Windows 10
@@ -13,10 +13,10 @@ The following platforms are supported for Cloudfuse.
 - Ubuntu 24.04
 
 ## Debian
-- Debian 9.0
-- Debian 10.0
-- Debian 11.0
-- Debian 12.0
+- Debian 9
+- Debian 10
+- Debian 11
+- Debian 12
 
 ## RHEL
 - RHEL 7.x
