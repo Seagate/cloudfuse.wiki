@@ -1,6 +1,6 @@
 # Supported Platforms
 
-Cloudfuse supports both **x86_64** and **ARM64** architectures.
+Cloudfuse supports both **x86** and **arm64** architectures.
 
 ## Windows
 - Windows 10
