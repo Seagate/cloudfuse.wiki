@@ -1,26 +1,28 @@
 # Cloudfuse Stream (Preview)
 
-_**If you're experiencing slow performance, please ensure your config file parameters are up to date. Please refer to
-the [base config file](setup/baseConfig.yaml).**_
+## Overview
 
-## About
+The stream component enables efficient reads/writes of large files that don’t fit on local disk and workloads that access small portions of large files. It fetches and caches file data in memory in fixed-size blocks and avoids downloading full files unless beneficial.
+
 
 Cloudfuse Stream is a feature which helps support reading and writing large files that will not fit in the file cache on
 the local disk. It also provides performance optimization for scenarios where only small portions of a file are accessed
 since the file does not have to be downloaded in full before reading or writing to it. It supports the following modes
 
-1. **File-Handle based Caching**
-    - Separate file handles have separate buffers irrespective of whether or not they point to the same file
-    - Ideal for scenarios where multiple handles are reading from different parts of a file
-    - Not recommended to be used for multiple writer or single writer multiple reader scenarios
-    - If writing through multiple handles, the last handle closed will win and may not persist writes from previously
-      closed handles if their data buffers overlap
-    - If writing on one handle, modified data will only be visible by handles opened after the writer handle closes. 
+### Modes
 
-2. **File-Name based Caching**
-    - Separate file handles pointing to the same file share buffers
-    - Ideal for scenarios where multiple handles are reading from close by parts of a file and multiple writer or single
-      writer multiple reader
+- Read-only (set top-level read-only: true)
+  - Uses a per-handle read cache.
+  - Prefetches the first block on open.
+  - Write operations are not supported.
+
+- Read/write, handle-based caching (default)
+  - Each handle caches its own blocks.
+  - Best for independent readers/writers where handles do not contend for the same regions.
+
+- Read/write, file-name-based caching (set stream.file-caching: true)
+  - Handles to the same path share a cache.
+  - Better for multiple readers or mixed writer/reader on the same file.
 
 ## Enable Stream
 
@@ -43,24 +45,72 @@ components:
   - s3storage
 ```
 
-The different configuration options for stream are,
-- `block-size-mb: 16`: Integer parameter that specifies the size of each block to be cached in memory (in MB). When
-  using S3 storage, the parameter part-size-mb in s3storage should be set to the same value as this one.
-- `max-buffers: 16`: Integer parameter that specifies the total number of buffers to be cached in memory (in MB). 
-- `buffer-size-mb: 16`: Integer parameter that specifies the size of each buffer to be cached in memory (in MB). 
-- `file-caching: true|false`: Boolean parameter to specify file name based caching. Default is false which specifies
-  file handle based caching.
+## Configuration
+
+stream:
+- block-size-mb: Size of each cached/transfer block (MB). Also used for new blocks on writes. Typical: 4–64.
+- buffer-size-mb: Per-file memory budget for cached blocks (MB). When exceeded, older blocks are evicted.
+- max-buffers: Maximum number of files concurrently cached. New files beyond this limit stream without caching.
+- file-caching: true|false. When true, caches are keyed by file name and shared across handles. Default: false (handle-based).
+
+Related S3 setting:
+- s3storage.part-size-mb should generally match stream.block-size-mb for optimal multipart behavior.
+
+Memory safety:
+- On startup, Cloudfuse checks buffer-size-mb * max-buffers against free RAM and fails configuration if it exceeds available memory.
+
+Disable caching:
+- Set any of block-size-mb, buffer-size-mb, or max-buffers to 0. The stream component then performs pass-through I/O with no block caching.
+
 
 ### Sample Config
 
-After adding the components, add the following section to your Cloudfuse config file. The following example enables
-Cloudfuse to use up to 64 * 128 MB of memory to cache data buffers with file handle based caching
+## Examples
+
+Read-only streaming (no writes):
 ```yaml
+read-only: true
+
+components:
+  - libfuse
+  - stream
+  - attr_cache
+  - s3storage
+
 stream:
-  block-size-mb: 64
-  max-buffers: 128
-  buffer-size-mb: 64
+  block-size-mb: 16
+  buffer-size-mb: 128
+  max-buffers: 32
+```
+
+Read/write, handle-based caching (default):
+```yaml
+components:
+  - libfuse
+  - stream
+  - attr_cache
+  - s3storage
+
+stream:
+  block-size-mb: 16
+  buffer-size-mb: 128
+  max-buffers: 32
   file-caching: false
+```
+
+Read/write, file-name-based caching:
+```yaml
+components:
+  - libfuse
+  - stream
+  - attr_cache
+  - s3storage
+
+stream:
+  block-size-mb: 16
+  buffer-size-mb: 128
+  max-buffers: 32
+  file-caching: true
 ```
 
 ### Disable Caching
