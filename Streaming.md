@@ -71,12 +71,6 @@ Read-only streaming (no writes):
 ```yaml
 read-only: true
 
-components:
-  - libfuse
-  - stream
-  - attr_cache
-  - s3storage
-
 stream:
   block-size-mb: 16
   buffer-size-mb: 128
@@ -85,12 +79,6 @@ stream:
 
 Read/write, handle-based caching (default):
 ```yaml
-components:
-  - libfuse
-  - stream
-  - attr_cache
-  - s3storage
-
 stream:
   block-size-mb: 16
   buffer-size-mb: 128
@@ -100,12 +88,6 @@ stream:
 
 Read/write, file-name-based caching:
 ```yaml
-components:
-  - libfuse
-  - stream
-  - attr_cache
-  - s3storage
-
 stream:
   block-size-mb: 16
   buffer-size-mb: 128
