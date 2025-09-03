@@ -28,7 +28,6 @@ components:
 ```
 
 ## How It Works
-## How it works
 
 - Local caching
   - Files are stored under a local cache directory (file_cache.path) using the same relative paths as in the bucket.
@@ -57,7 +56,7 @@ components:
 
 ## Configuration Options
 
-All options go under file_cache unless otherwise noted. Defaults reflect the current implementation.
+All options go under `file_cache` unless otherwise noted. Defaults reflect the current implementation.
 
 - `path`: Path to local disk cache. Default $HOME/.cloudfuse/file_cache
 - `timeout-sec`: Cache eviction timeout in seconds. Default 216000 (60 hours)
