@@ -7,8 +7,8 @@ cache. It is useful in write heavy scenarios and when reading files that are sma
 
 ## Enable File Cache
 
-To enable `file_cache`, first specify `file_cache` under the components sequence between `libfuse` and `attr_cache`. Note 'stream', `block_cache`, and
-'file_cache' currently can not co-exist.
+To enable `file_cache`, first specify `file_cache` under the components sequence between `libfuse` and `attr_cache`. Note `stream`, `block_cache`, and
+`file_cache` currently can not co-exist.
 
 ```yaml
 components:
