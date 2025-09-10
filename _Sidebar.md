@@ -11,6 +11,7 @@
   * [S3 Storage Configuration](./S3-Storage-Configuration)
   * [Azure Storage Configuration](./Azure-Storage-Configuration)
   * [File Cache](./File-Cache)
+  * [Block Cache](./Block-Cache)
   * [Streaming](./Streaming)
   * [Logging](./Logging)
   * [Health Monitor](./Health-Monitor)
