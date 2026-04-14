@@ -1,7 +1,6 @@
 * [General](./Home)
   * [Supported Platforms](./Supported-Platforms)
   * [Installation From Source](./Installation-From-Source)
-  * [Running GUI From Source](./Running-the-GUI-from-source)
   * [Command Line Parameters](./Command-Line-Parameters)
   * [Limitations](./Limitations)
   * [Frequently Asked Questions](./Frequently-Asked-Questions)
