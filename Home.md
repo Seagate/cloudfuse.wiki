@@ -13,7 +13,6 @@ Cloudfuse is a fork of [blobfuse2](https://github.com/Azure/azure-storage-fuse) 
 
 ## Quick Links
 
-- [Quickstart](./Quickstart)
 - [Supported Platforms](./Supported-Platforms)
 
 ---
