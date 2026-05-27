@@ -20,7 +20,7 @@ Cloudfuse has a large test suite. The unit tests can be easily setup to be run l
 First, we will need to setup LocalStack to emulate S3 object storage locally. To install and start LocalStack run the following
 ```
 pip install localstack awscli-local[ver1]
-docker pull localstack/localstack
+docker pull localstack/localstack:s3-community-archive
 localstack start -d
 ```
 
